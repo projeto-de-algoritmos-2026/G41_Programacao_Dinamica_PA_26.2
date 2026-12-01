@@ -12,9 +12,253 @@
     <script src="js/main.js" defer></script>
   </head>
   <body>
-    <main id="app">
-      <h1>Freelance Optimizer</h1>
-      <p>Estrutura inicial do projeto.</p>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Freelance Optimizer, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path
+              d="M5 22.5 12.5 15l5 5L27 10.5"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M19.5 10.5H27V18"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">Freelance<span>Optimizer</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#inicio" aria-current="page">Visão geral</a>
+        <a href="#trabalhos">Meus trabalhos</a>
+        <a href="#otimizacao">Otimização</a>
+      </nav>
+
+      <div class="topbar-note">
+        <span class="online-dot" aria-hidden="true"></span>
+        <span>Seu espaço de trabalho</span>
+      </div>
+    </header>
+
+    <main id="conteudo" class="dashboard">
+      <section id="inicio" class="welcome-section" aria-labelledby="page-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span></span> PAINEL DE CONTROLE</p>
+          <h1 id="page-title">
+            Mais foco no que importa.<br />
+            <span>Mais valor para o seu tempo.</span>
+          </h1>
+          <p class="welcome-description">
+            Organize suas propostas e descubra como encaixar os melhores
+            trabalhos na sua agenda.
+          </p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-orbit orbit-three"></div>
+          <div class="art-core">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path
+                d="M8 34 19 23l7 7 14-16"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M29 14h11v11"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumo dos trabalhos">
+        <article class="summary-card">
+          <div class="summary-heading">
+            <span class="summary-icon icon-lilac" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="3.5"
+                  y="7.5"
+                  width="17"
+                  height="13"
+                  rx="2.5"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                />
+                <path
+                  d="M8.5 7.5V5.8a1.8 1.8 0 0 1 1.8-1.8h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7M3.5 12h17M10 12v2h4v-2"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="summary-label">Trabalhos cadastrados</span>
+          </div>
+          <p class="summary-value">0</p>
+          <p class="summary-caption">Sua agenda começa aqui</p>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-heading">
+            <span class="summary-icon icon-peach" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3.5v17M16.5 7.5c0-1.7-1.8-3-4.5-3S7.5 5.8 7.5 7.5s1.8 2.8 4.5 3.5 4.5 1.8 4.5 3.5-1.8 3-4.5 3-4.5-1.3-4.5-3"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="summary-label">Valor das propostas</span>
+          </div>
+          <p class="summary-value">R$ 0,00</p>
+          <p class="summary-caption">Total dos pagamentos cadastrados</p>
+        </article>
+
+        <article class="summary-card summary-card-highlight">
+          <div class="summary-heading">
+            <span class="summary-icon icon-mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="m12 3 2.3 5.7L20 11l-5.7 2.3L12 19l-2.3-5.7L4 11l5.7-2.3L12 3Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            <span class="summary-label">Melhor combinação</span>
+          </div>
+          <p class="summary-value">—</p>
+          <p class="summary-caption">Aguardando trabalhos para otimizar</p>
+        </article>
+      </section>
+
+      <div class="workspace-grid">
+        <section
+          id="trabalhos"
+          class="panel work-panel"
+          aria-labelledby="work-title"
+        >
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SUA AGENDA</p>
+              <h2 id="work-title">Meus trabalhos</h2>
+            </div>
+            <span class="count-badge">0 propostas</span>
+          </div>
+
+          <div class="empty-state">
+            <div class="empty-illustration" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect
+                  x="13"
+                  y="18"
+                  width="38"
+                  height="32"
+                  rx="6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="M24 18v-3a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3M13 29h38M27 29v5h10v-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="48" cy="15" r="8" fill="currentColor" />
+                <path
+                  d="M48 11.5v7M44.5 15h7"
+                  stroke="white"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Nenhum trabalho por enquanto</h3>
+            <p>
+              Quando suas propostas estiverem aqui, você poderá comparar
+              horários e pagamentos em um só lugar.
+            </p>
+          </div>
+        </section>
+
+        <aside
+          id="otimizacao"
+          class="optimization-panel"
+          aria-labelledby="optimization-title"
+        >
+          <div class="optimization-topline">
+            <span class="optimization-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="m12 2.8 2.8 6.4 6.4 2.8-6.4 2.8-2.8 6.4-2.8-6.4L2.8 12l6.4-2.8L12 2.8Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span>OTIMIZADOR</span>
+          </div>
+          <h2 id="optimization-title">Encontre o melhor encaixe.</h2>
+          <p class="optimization-description">
+            A combinação ideal considera o pagamento e os horários para ajudar
+            você a aproveitar melhor sua disponibilidade.
+          </p>
+
+          <div class="optimization-divider"></div>
+
+          <ol class="steps-list">
+            <li>
+              <span class="step-number">01</span>
+              <span>Cadastre suas propostas</span>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <span>Compare os horários</span>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <span>Descubra sua agenda ideal</span>
+            </li>
+          </ol>
+          <div class="optimization-footer">
+            <span class="footer-spark" aria-hidden="true">✦</span>
+            Interval Scheduling com Peso
+          </div>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        <span>Freelance Optimizer</span>
+        <span>Trabalhos compatíveis. Escolhas inteligentes.</span>
+      </footer>
     </main>
   </body>
 </html>
