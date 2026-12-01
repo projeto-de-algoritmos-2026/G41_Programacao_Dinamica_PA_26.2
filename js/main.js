@@ -8,8 +8,8 @@ const formFeedback = document.querySelector("#form-feedback");
 const summaryWorkCount = document.querySelector("#summary-work-count");
 const summaryPaymentTotal = document.querySelector("#summary-payment-total");
 const workCount = document.querySelector("#work-count");
-const emptyStateTitle = document.querySelector("#empty-state-title");
-const emptyStateDescription = document.querySelector("#empty-state-description");
+const emptyState = document.querySelector(".empty-state");
+const workList = document.querySelector("#work-list");
 
 const trabalhos = [];
 let nextWorkId = 1;
@@ -36,6 +36,45 @@ function validateWorkInterval() {
   );
 }
 
+function renderWorkList() {
+  const rows = trabalhos.map((trabalho) => {
+    const row = document.createElement("article");
+    row.className = "work-item";
+    row.setAttribute("role", "listitem");
+
+    const details = document.createElement("div");
+    details.className = "work-item-details";
+
+    const name = document.createElement("h3");
+    name.className = "work-item-name";
+    name.textContent = trabalho.nome;
+
+    const interval = document.createElement("p");
+    interval.className = "work-item-interval";
+    interval.textContent =
+      `Horário: ${String(trabalho.inicio).padStart(2, "0")}:00–` +
+      `${String(trabalho.fim).padStart(2, "0")}:00`;
+
+    details.append(name, interval);
+
+    const payment = document.createElement("div");
+    payment.className = "work-item-payment";
+
+    const paymentLabel = document.createElement("span");
+    paymentLabel.textContent = "Pagamento";
+
+    const paymentValue = document.createElement("strong");
+    paymentValue.textContent = currencyFormatter.format(trabalho.pagamento);
+
+    payment.append(paymentLabel, paymentValue);
+    row.append(details, payment);
+
+    return row;
+  });
+
+  workList.replaceChildren(...rows);
+}
+
 function updateDashboard() {
   const count = trabalhos.length;
   const totalPayment = trabalhos.reduce(
@@ -46,18 +85,9 @@ function updateDashboard() {
   summaryWorkCount.textContent = String(count);
   summaryPaymentTotal.textContent = currencyFormatter.format(totalPayment);
   workCount.textContent = `${count} ${count === 1 ? "proposta" : "propostas"}`;
-
-  if (count === 0) {
-    emptyStateTitle.textContent = "Nenhum trabalho por enquanto";
-    emptyStateDescription.textContent =
-      "Quando suas propostas estiverem aqui, você poderá comparar horários e pagamentos em um só lugar.";
-    return;
-  }
-
-  emptyStateTitle.textContent = "Trabalhos cadastrados";
-  emptyStateDescription.textContent =
-    `${count} ${count === 1 ? "trabalho foi cadastrado" : "trabalhos foram cadastrados"} nesta sessão. ` +
-    "A lista detalhada será exibida nesta área.";
+  emptyState.hidden = count > 0;
+  workList.hidden = count === 0;
+  renderWorkList();
 }
 
 workNameInput.addEventListener("input", validateWorkName);
