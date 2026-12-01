@@ -39,6 +39,7 @@
 
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="#inicio" aria-current="page">Visão geral</a>
+        <a href="#cadastro">Cadastrar trabalho</a>
         <a href="#trabalhos">Meus trabalhos</a>
         <a href="#otimizacao">Otimização</a>
       </nav>
@@ -112,7 +113,7 @@
             </span>
             <span class="summary-label">Trabalhos cadastrados</span>
           </div>
-          <p class="summary-value">0</p>
+          <p id="summary-work-count" class="summary-value">0</p>
           <p class="summary-caption">Sua agenda começa aqui</p>
         </article>
 
@@ -131,7 +132,7 @@
             </span>
             <span class="summary-label">Valor das propostas</span>
           </div>
-          <p class="summary-value">R$ 0,00</p>
+          <p id="summary-payment-total" class="summary-value">R$ 0,00</p>
           <p class="summary-caption">Total dos pagamentos cadastrados</p>
         </article>
 
@@ -158,6 +159,110 @@
         </article>
       </section>
 
+      <section
+        id="cadastro"
+        class="registration-panel"
+        aria-labelledby="registration-title"
+      >
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">NOVA PROPOSTA</p>
+            <h2 id="registration-title">Cadastrar trabalho</h2>
+          </div>
+        </div>
+
+        <p class="registration-intro">
+          Informe os dados do trabalho para acompanhar sua agenda e comparar
+          os pagamentos.
+        </p>
+
+        <form id="work-form" class="work-form">
+          <div class="form-field form-field-name">
+            <label for="work-name">Nome do trabalho</label>
+            <input
+              id="work-name"
+              name="nome"
+              type="text"
+              maxlength="120"
+              placeholder="Ex.: Desenvolvimento de site"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="work-start">Início</label>
+            <div class="input-with-suffix">
+              <input
+                id="work-start"
+                name="inicio"
+                type="number"
+                min="0"
+                max="23"
+                step="1"
+                placeholder="8"
+                aria-describedby="work-time-hint"
+                required
+              />
+              <span aria-hidden="true">h</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="work-end">Término</label>
+            <div class="input-with-suffix">
+              <input
+                id="work-end"
+                name="fim"
+                type="number"
+                min="1"
+                max="24"
+                step="1"
+                placeholder="10"
+                aria-describedby="work-time-hint"
+                required
+              />
+              <span aria-hidden="true">h</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="work-payment">Pagamento</label>
+            <div class="input-with-prefix">
+              <span aria-hidden="true">R$</span>
+              <input
+                id="work-payment"
+                name="pagamento"
+                type="number"
+                min="0.01"
+                step="0.01"
+                placeholder="500,00"
+                required
+              />
+            </div>
+          </div>
+
+          <p id="work-time-hint" class="form-hint">
+            Informe os horários em horas inteiras, entre 0 e 24.
+          </p>
+          <button class="submit-button" type="submit">
+            <span aria-hidden="true">+</span>
+            Cadastrar trabalho
+          </button>
+        </form>
+        <p
+          id="form-feedback"
+          class="form-feedback"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+        <p class="registration-note">
+          Os trabalhos cadastrados ficam disponíveis somente enquanto esta
+          página estiver aberta.
+        </p>
+      </section>
+
       <div class="workspace-grid">
         <section
           id="trabalhos"
@@ -169,7 +274,7 @@
               <p class="eyebrow">SUA AGENDA</p>
               <h2 id="work-title">Meus trabalhos</h2>
             </div>
-            <span class="count-badge">0 propostas</span>
+            <span id="work-count" class="count-badge">0 propostas</span>
           </div>
 
           <div class="empty-state">
@@ -200,8 +305,8 @@
                 />
               </svg>
             </div>
-            <h3>Nenhum trabalho por enquanto</h3>
-            <p>
+            <h3 id="empty-state-title">Nenhum trabalho por enquanto</h3>
+            <p id="empty-state-description">
               Quando suas propostas estiverem aqui, você poderá comparar
               horários e pagamentos em um só lugar.
             </p>

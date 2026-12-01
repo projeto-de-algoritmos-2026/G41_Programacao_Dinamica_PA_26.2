@@ -724,3 +724,223 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+.registration-panel {
+  margin-top: 1.2rem;
+  padding-bottom: 1.3rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.95rem;
+  background: var(--color-panel);
+  box-shadow: 0 2px 6px #172a2010;
+}
+
+.registration-panel .panel-heading {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #eff1ef;
+}
+
+.registration-panel .panel-heading .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.registration-panel .panel-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+
+.registration-intro {
+  margin: 1.1rem 1.5rem;
+  color: #76827c;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.work-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(100px, 1fr)) auto;
+  align-items: end;
+  gap: 0.9rem;
+  padding: 0 1.5rem;
+}
+
+.form-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+}
+
+.form-field-name {
+  grid-column: span 2;
+}
+
+.form-field label {
+  color: #53625b;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.form-field input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #dfe5e0;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.form-field input::placeholder {
+  color: #a0aaa4;
+}
+
+.form-field input:focus {
+  border-color: #6b9b7c;
+  outline: 3px solid #6b9b7c2b;
+}
+
+.input-with-suffix,
+.input-with-prefix {
+  display: flex;
+  height: 42px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #dfe5e0;
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.input-with-suffix:focus-within,
+.input-with-prefix:focus-within {
+  border-color: #6b9b7c;
+  outline: 3px solid #6b9b7c2b;
+}
+
+.input-with-suffix input,
+.input-with-prefix input {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+}
+
+.input-with-suffix input:focus,
+.input-with-prefix input:focus {
+  border: 0;
+  outline: 0;
+}
+
+.input-with-suffix > span,
+.input-with-prefix > span {
+  flex: 0 0 auto;
+  padding: 0 0.7rem;
+  color: #8a968e;
+  font-size: 0.78rem;
+}
+
+.input-with-prefix > span {
+  padding-right: 0;
+}
+
+.form-hint {
+  grid-column: span 4;
+  margin: 0;
+  color: #87918b;
+  font-size: 0.7rem;
+}
+
+.submit-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--color-green);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.submit-button:hover {
+  background: var(--color-green-dark);
+}
+
+.submit-button span {
+  font-size: 1.1rem;
+  line-height: 0.8;
+}
+
+.form-feedback {
+  margin: 1rem 1.5rem 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #cfe4d4;
+  border-radius: 0.55rem;
+  background: #f0f8f1;
+  color: #315f3c;
+  font-size: 0.8rem;
+}
+
+.form-feedback[hidden] {
+  display: none;
+}
+
+.registration-note {
+  margin: 0.8rem 1.5rem 0;
+  color: #929b96;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 850px) {
+  .work-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field-name,
+  .form-hint {
+    grid-column: 1 / -1;
+  }
+
+  .submit-button {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .registration-panel .panel-heading {
+    padding: 1.1rem 1rem;
+  }
+
+  .registration-intro {
+    margin-inline: 1rem;
+  }
+
+  .work-form {
+    grid-template-columns: 1fr;
+    padding-inline: 1rem;
+  }
+
+  .form-field-name,
+  .form-hint {
+    grid-column: 1;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
+  .form-feedback,
+  .registration-note {
+    margin-inline: 1rem;
+  }
+}
