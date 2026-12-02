@@ -1,6 +1,16 @@
 # G41_Programacao_Dinamica_PA_26.2
 
-Aplicação web para organizar propostas de trabalho e encontrar a combinação de trabalhos compatíveis que maximize o pagamento. O projeto será desenvolvido em etapas, começando pela estrutura da aplicação e seguindo com o cadastro e a otimização dos trabalhos.
+## Integrantes
+- Breno Alexandre
+- Giovana Ferreira Santos
+
+## Sobre
+
+Aplicação web para cadastrar, listar, editar e excluir propostas de trabalho, encontrar a combinação de trabalhos compatíveis que maximize o pagamento e salvar os dados no LocalStorage do navegador. A integração do algoritmo de otimização será desenvolvida em uma próxima etapa.
+
+## Armazenamento
+
+Os trabalhos são salvos no armazenamento local do navegador utilizado. Limpar os dados do site também remove os registros.
 
 ## Screenshot
 
@@ -13,6 +23,10 @@ Acesse [aqui](https://projeto-de-algoritmos-2026.github.io/G41_Programacao_Dinam
 ## Vídeo
 
 Assita o vídeo [aqui](https://youtube.com).
+
+## O algoritmo
+
+Texto.
 
 ## Estrutura do projeto
 

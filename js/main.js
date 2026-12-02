@@ -14,14 +14,90 @@ const workList = document.querySelector("#work-list");
 const submitLabel = document.querySelector("#submit-label");
 const cancelEditButton = document.querySelector("#cancel-edit");
 
-const trabalhos = [];
-let nextWorkId = 1;
+const STORAGE_KEY = "freelance-optimizer-trabalhos-v1";
+let storageUnavailable = false;
 let editingWorkId = null;
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
 });
+
+function isStoredWork(value) {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    Number.isSafeInteger(value.id) &&
+    value.id > 0 &&
+    value.id < Number.MAX_SAFE_INTEGER &&
+    typeof value.nome === "string" &&
+    value.nome.trim().length > 0 &&
+    Number.isInteger(value.inicio) &&
+    value.inicio >= 0 &&
+    value.inicio <= 23 &&
+    Number.isInteger(value.fim) &&
+    value.fim > value.inicio &&
+    value.fim <= 24 &&
+    Number.isFinite(value.pagamento) &&
+    value.pagamento > 0
+  );
+}
+
+function loadStoredWorks() {
+  let serializedWorks;
+
+  try {
+    serializedWorks = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    storageUnavailable = true;
+    showFeedback(
+      "O navegador não permitiu acessar o armazenamento local. Os trabalhos ficarão disponíveis somente nesta sessão.",
+    );
+    return [];
+  }
+
+  if (serializedWorks === null) {
+    return [];
+  }
+
+  let storedWorks;
+  try {
+    storedWorks = JSON.parse(serializedWorks);
+  } catch {
+    storageUnavailable = true;
+    showFeedback(
+      "Os trabalhos salvos não puderam ser lidos. O conteúdo existente foi preservado; novos dados ficarão somente nesta sessão.",
+    );
+    return [];
+  }
+
+  if (
+    !Array.isArray(storedWorks) ||
+    !storedWorks.every(isStoredWork) ||
+    new Set(storedWorks.map((trabalho) => trabalho.id)).size !==
+      storedWorks.length
+  ) {
+    storageUnavailable = true;
+    showFeedback(
+      "Os dados salvos estão inválidos e foram preservados. Novos dados ficarão somente nesta sessão.",
+    );
+    return [];
+  }
+
+  return storedWorks.map(({ id, nome, inicio, fim, pagamento }) => ({
+    id,
+    nome,
+    inicio,
+    fim,
+    pagamento,
+  }));
+}
+
+const trabalhos = loadStoredWorks();
+let nextWorkId = trabalhos.reduce(
+  (nextId, trabalho) => Math.max(nextId, trabalho.id + 1),
+  1,
+);
 
 function validateWorkName() {
   workNameInput.setCustomValidity(
@@ -43,6 +119,28 @@ function validateWorkInterval() {
 function showFeedback(message) {
   formFeedback.textContent = message;
   formFeedback.hidden = false;
+}
+
+function persistWorks() {
+  if (storageUnavailable) {
+    return false;
+  }
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(trabalhos));
+    return true;
+  } catch {
+    storageUnavailable = true;
+    return false;
+  }
+}
+
+function showSaveResult(message, saved) {
+  showFeedback(
+    saved
+      ? message
+      : `${message} Não foi possível atualizar o armazenamento local; a alteração ficará somente nesta sessão.`,
+  );
 }
 
 function resetWorkForm() {
@@ -93,7 +191,8 @@ function deleteWork(workId) {
     resetWorkForm();
   }
   updateDashboard();
-  showFeedback(`"${trabalho.nome}" foi excluído.`);
+  const saved = persistWorks();
+  showSaveResult(`"${trabalho.nome}" foi excluído.`, saved);
 }
 
 function renderWorkList() {
@@ -211,12 +310,15 @@ workForm.addEventListener("submit", (event) => {
     feedbackMessage = `"${trabalho.nome}" foi atualizado.`;
   }
 
+  const saved = persistWorks();
   updateDashboard();
   resetWorkForm();
-  showFeedback(feedbackMessage);
+  showSaveResult(feedbackMessage, saved);
 });
 
 cancelEditButton.addEventListener("click", () => {
   resetWorkForm();
   showFeedback("Edição cancelada.");
 });
+
+updateDashboard();
