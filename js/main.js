@@ -4,15 +4,19 @@ const workForm = document.querySelector("#work-form");
 const workNameInput = document.querySelector("#work-name");
 const workStartInput = document.querySelector("#work-start");
 const workEndInput = document.querySelector("#work-end");
+const workPaymentInput = document.querySelector("#work-payment");
 const formFeedback = document.querySelector("#form-feedback");
 const summaryWorkCount = document.querySelector("#summary-work-count");
 const summaryPaymentTotal = document.querySelector("#summary-payment-total");
 const workCount = document.querySelector("#work-count");
 const emptyState = document.querySelector(".empty-state");
 const workList = document.querySelector("#work-list");
+const submitLabel = document.querySelector("#submit-label");
+const cancelEditButton = document.querySelector("#cancel-edit");
 
 const trabalhos = [];
 let nextWorkId = 1;
+let editingWorkId = null;
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -34,6 +38,62 @@ function validateWorkInterval() {
   workEndInput.setCustomValidity(
     invalidInterval ? "O término deve ser depois do início." : "",
   );
+}
+
+function showFeedback(message) {
+  formFeedback.textContent = message;
+  formFeedback.hidden = false;
+}
+
+function resetWorkForm() {
+  editingWorkId = null;
+  workForm.reset();
+  submitLabel.textContent = "Cadastrar trabalho";
+  cancelEditButton.hidden = true;
+  validateWorkName();
+  validateWorkInterval();
+}
+
+function editWork(workId) {
+  const trabalho = trabalhos.find((item) => item.id === workId);
+
+  if (!trabalho) {
+    showFeedback("Não foi possível localizar este trabalho para edição.");
+    return;
+  }
+
+  editingWorkId = workId;
+  workNameInput.value = trabalho.nome;
+  workStartInput.value = String(trabalho.inicio);
+  workEndInput.value = String(trabalho.fim);
+  workPaymentInput.value = String(trabalho.pagamento);
+  submitLabel.textContent = "Salvar alterações";
+  cancelEditButton.hidden = false;
+  formFeedback.hidden = true;
+  workNameInput.focus();
+}
+
+function deleteWork(workId) {
+  const workIndex = trabalhos.findIndex((item) => item.id === workId);
+
+  if (workIndex === -1) {
+    showFeedback("Não foi possível localizar este trabalho para exclusão.");
+    return;
+  }
+
+  const trabalho = trabalhos[workIndex];
+  const confirmed = window.confirm(`Excluir "${trabalho.nome}"?`);
+
+  if (!confirmed) {
+    return;
+  }
+
+  trabalhos.splice(workIndex, 1);
+  if (editingWorkId === workId) {
+    resetWorkForm();
+  }
+  updateDashboard();
+  showFeedback(`"${trabalho.nome}" foi excluído.`);
 }
 
 function renderWorkList() {
@@ -67,7 +127,25 @@ function renderWorkList() {
     paymentValue.textContent = currencyFormatter.format(trabalho.pagamento);
 
     payment.append(paymentLabel, paymentValue);
-    row.append(details, payment);
+
+    const actions = document.createElement("div");
+    actions.className = "work-item-actions";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "Editar";
+    editButton.setAttribute("aria-label", `Editar ${trabalho.nome}`);
+    editButton.addEventListener("click", () => editWork(trabalho.id));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-work-button";
+    deleteButton.textContent = "Excluir";
+    deleteButton.setAttribute("aria-label", `Excluir ${trabalho.nome}`);
+    deleteButton.addEventListener("click", () => deleteWork(trabalho.id));
+
+    actions.append(editButton, deleteButton);
+    row.append(details, payment, actions);
 
     return row;
   });
@@ -105,20 +183,40 @@ workForm.addEventListener("submit", (event) => {
 
   const formData = new FormData(workForm);
   const trabalho = {
-    id: nextWorkId,
     nome: workNameInput.value.trim(),
     inicio: Number(formData.get("inicio")),
     fim: Number(formData.get("fim")),
     pagamento: Number(formData.get("pagamento")),
   };
 
-  nextWorkId += 1;
-  trabalhos.push(trabalho);
-  updateDashboard();
+  let feedbackMessage;
+  if (editingWorkId === null) {
+    trabalho.id = nextWorkId;
+    nextWorkId += 1;
+    trabalhos.push(trabalho);
+    feedbackMessage = `"${trabalho.nome}" foi cadastrado nesta sessão.`;
+  } else {
+    const workIndex = trabalhos.findIndex(
+      (item) => item.id === editingWorkId,
+    );
 
-  formFeedback.textContent = `"${trabalho.nome}" foi cadastrado nesta sessão.`;
-  formFeedback.hidden = false;
-  workForm.reset();
-  validateWorkName();
-  validateWorkInterval();
+    if (workIndex === -1) {
+      resetWorkForm();
+      showFeedback("Este trabalho não está mais disponível para edição.");
+      return;
+    }
+
+    trabalho.id = editingWorkId;
+    trabalhos[workIndex] = trabalho;
+    feedbackMessage = `"${trabalho.nome}" foi atualizado.`;
+  }
+
+  updateDashboard();
+  resetWorkForm();
+  showFeedback(feedbackMessage);
+});
+
+cancelEditButton.addEventListener("click", () => {
+  resetWorkForm();
+  showFeedback("Edição cancelada.");
 });

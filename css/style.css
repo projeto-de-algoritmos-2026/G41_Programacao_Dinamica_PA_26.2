@@ -876,9 +876,36 @@ a {
   background: var(--color-green-dark);
 }
 
-.submit-button span {
+.button-icon {
   font-size: 1.1rem;
   line-height: 0.8;
+}
+
+.form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.cancel-edit-button {
+  min-height: 42px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #dfe5e0;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #53625b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.76rem;
+}
+
+.cancel-edit-button:hover {
+  background: #f4f6f4;
+}
+
+.cancel-edit-button[hidden] {
+  display: none;
 }
 
 .form-feedback {
@@ -1002,16 +1029,59 @@ a {
   font-weight: 700;
 }
 
+.work-item-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.4rem;
+}
+
+.work-item-actions button {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #dfe5e0;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #53625b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+}
+
+.work-item-actions button:hover {
+  background: #f4f6f4;
+}
+
+.work-item-actions .delete-work-button {
+  border-color: #ecd6d3;
+  color: #9b4138;
+}
+
+.work-item-actions .delete-work-button:hover {
+  background: #fff3f1;
+}
+
 @media (max-width: 640px) {
   .work-list {
     padding-inline: 1rem;
   }
 
   .work-item {
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
   }
 
   .work-item-payment {
+    grid-column: 2;
+    grid-row: 1;
     text-align: left;
+  }
+
+  .work-item-actions {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
   }
 }

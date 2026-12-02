@@ -245,10 +245,20 @@
           <p id="work-time-hint" class="form-hint">
             Informe os horários em horas inteiras, entre 0 e 24.
           </p>
-          <button class="submit-button" type="submit">
-            <span aria-hidden="true">+</span>
-            Cadastrar trabalho
-          </button>
+          <div class="form-actions">
+            <button id="submit-work" class="submit-button" type="submit">
+              <span class="button-icon" aria-hidden="true">+</span>
+              <span id="submit-label">Cadastrar trabalho</span>
+            </button>
+            <button
+              id="cancel-edit"
+              class="cancel-edit-button"
+              type="button"
+              hidden
+            >
+              Cancelar edição
+            </button>
+          </div>
         </form>
         <p
           id="form-feedback"
