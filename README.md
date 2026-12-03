@@ -26,7 +26,11 @@ Assita o vídeo [aqui](https://youtube.com).
 
 ## O algoritmo
 
-Texto.
+O módulo `js/optimizer.mjs` contém a base do algoritmo Interval Scheduling com
+Peso. Ele ordena os trabalhos pelo horário de término, localiza por busca
+binária o último trabalho compatível e calcula o pagamento máximo com
+programação dinâmica iterativa. A integração dos resultados à interface e a
+reconstrução dos trabalhos escolhidos serão feitas nas próximas etapas.
 
 ## Estrutura do projeto
 
@@ -36,7 +40,8 @@ Texto.
 ├── css/
 │   └── style.css
 ├── js/
-│   └── main.js
+│   ├── main.js
+│   └── optimizer.mjs  # Ordenação, compatibilidade e programação dinâmica
 ├── tests/        # Testes do projeto
 └── index.html
 ```
