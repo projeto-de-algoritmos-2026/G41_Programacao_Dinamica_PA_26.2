@@ -129,3 +129,49 @@ export function otimizarTrabalhosRecursivo(trabalhos) {
     valoresOtimos,
   };
 }
+
+export function reconstruirTrabalhosEscolhidos(resultado) {
+  if (
+    typeof resultado !== "object" ||
+    resultado === null ||
+    !Array.isArray(resultado.trabalhosOrdenados) ||
+    !Array.isArray(resultado.predecessores) ||
+    !Array.isArray(resultado.valoresOtimos) ||
+    resultado.predecessores.length !== resultado.trabalhosOrdenados.length ||
+    resultado.valoresOtimos.length !== resultado.trabalhosOrdenados.length + 1
+  ) {
+    throw new TypeError("O resultado do algoritmo não pode ser reconstruído.");
+  }
+
+  const { trabalhosOrdenados, predecessores, valoresOtimos } = resultado;
+  const trabalhosEscolhidos = [];
+  let quantidade = trabalhosOrdenados.length;
+
+  while (quantidade > 0) {
+    const indiceTrabalho = quantidade - 1;
+    const predecessor = predecessores[indiceTrabalho];
+
+    if (
+      !Number.isInteger(predecessor) ||
+      predecessor < -1 ||
+      predecessor >= indiceTrabalho
+    ) {
+      throw new TypeError("O resultado contém predecessores inválidos.");
+    }
+
+    const trabalho = trabalhosOrdenados[indiceTrabalho];
+    const quantidadeCompativel = predecessor + 1;
+    const pagamentoComTrabalho =
+      trabalho.pagamento + valoresOtimos[quantidadeCompativel];
+    const pagamentoSemTrabalho = valoresOtimos[quantidade - 1];
+
+    if (pagamentoComTrabalho > pagamentoSemTrabalho) {
+      trabalhosEscolhidos.push(trabalho);
+      quantidade = quantidadeCompativel;
+    } else {
+      quantidade -= 1;
+    }
+  }
+
+  return trabalhosEscolhidos.reverse();
+}
