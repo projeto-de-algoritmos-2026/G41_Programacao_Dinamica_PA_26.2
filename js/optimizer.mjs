@@ -84,3 +84,48 @@ export function otimizarTrabalhosIterativo(trabalhos) {
     valoresOtimos,
   };
 }
+
+export function otimizarTrabalhosRecursivo(trabalhos) {
+  const trabalhosOrdenados = ordenarTrabalhos(trabalhos);
+  const predecessores = buscarPredecessoresCompativeis(trabalhosOrdenados);
+  const valoresOtimos = Array(trabalhosOrdenados.length + 1);
+  valoresOtimos[0] = 0;
+
+  function calcularMelhorPagamento(quantidade) {
+    if (quantidade === 0) {
+      return 0;
+    }
+
+    if (valoresOtimos[quantidade] !== undefined) {
+      return valoresOtimos[quantidade];
+    }
+
+    const indiceTrabalho = quantidade - 1;
+    const trabalho = trabalhosOrdenados[indiceTrabalho];
+    const quantidadeCompativel = predecessores[indiceTrabalho] + 1;
+    const pagamentoComTrabalho =
+      trabalho.pagamento + calcularMelhorPagamento(quantidadeCompativel);
+    const pagamentoSemTrabalho = calcularMelhorPagamento(quantidade - 1);
+
+    valoresOtimos[quantidade] = Math.max(
+      pagamentoComTrabalho,
+      pagamentoSemTrabalho,
+    );
+    return valoresOtimos[quantidade];
+  }
+
+  for (
+    let quantidade = 0;
+    quantidade <= trabalhosOrdenados.length;
+    quantidade += 1
+  ) {
+    calcularMelhorPagamento(quantidade);
+  }
+
+  return {
+    pagamentoMaximo: valoresOtimos[trabalhosOrdenados.length],
+    trabalhosOrdenados,
+    predecessores,
+    valoresOtimos,
+  };
+}
