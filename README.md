@@ -29,8 +29,9 @@ Assita o vídeo [aqui](https://youtube.com).
 O módulo `js/optimizer.mjs` contém a base do algoritmo Interval Scheduling com
 Peso. Ele ordena os trabalhos pelo horário de término, localiza por busca
 binária o último trabalho compatível e calcula o pagamento máximo com
-programação dinâmica iterativa. A integração dos resultados à interface e a
-reconstrução dos trabalhos escolhidos serão feitas nas próximas etapas.
+programação dinâmica iterativa ou recursiva com memoização. A solução ótima é
+reconstruída para identificar os trabalhos escolhidos; o painel exibe essa
+combinação e o pagamento máximo, atualizados quando os trabalhos são alterados.
 
 ## Estrutura do projeto
 

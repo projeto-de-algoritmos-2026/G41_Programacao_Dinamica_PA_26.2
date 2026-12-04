@@ -518,6 +518,49 @@ a {
   font-weight: 750;
 }
 
+.optimization-result {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #ffffff26;
+}
+
+.optimization-result h3 {
+  margin: 0;
+  color: #e2eee5;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.optimization-result p {
+  margin: 0.55rem 0 0;
+  color: #c5dacf;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.optimization-result ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.optimization-result li {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #ffffff26;
+  border-radius: 0.5rem;
+  color: #e2eee5;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.optimization-result ul[hidden],
+.optimization-result p[hidden] {
+  display: none;
+}
+
 .optimization-footer {
   display: flex;
   align-items: center;

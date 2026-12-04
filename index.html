@@ -9,7 +9,7 @@
     />
     <title>Freelance Optimizer</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/main.js" defer></script>
+    <script type="module" src="js/main.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -152,10 +152,12 @@
                 />
               </svg>
             </span>
-            <span class="summary-label">Melhor combinação</span>
+            <span class="summary-label">Pagamento máximo</span>
           </div>
-          <p class="summary-value">—</p>
-          <p class="summary-caption">Aguardando trabalhos para otimizar</p>
+          <p id="summary-optimal-payment" class="summary-value">R$ 0,00</p>
+          <p id="summary-optimal-caption" class="summary-caption">
+            Cadastre trabalhos para encontrar a melhor combinação
+          </p>
         </article>
       </section>
 
@@ -370,6 +372,17 @@
               <span>Descubra sua agenda ideal</span>
             </li>
           </ol>
+          <section
+            class="optimization-result"
+            aria-labelledby="optimization-result-title"
+            aria-live="polite"
+          >
+            <h3 id="optimization-result-title">Trabalhos selecionados</h3>
+            <p id="optimization-empty">
+              Cadastre propostas para calcular sua agenda ideal.
+            </p>
+            <ul id="optimization-work-list" hidden></ul>
+          </section>
           <div class="optimization-footer">
             <span class="footer-spark" aria-hidden="true">✦</span>
             Interval Scheduling com Peso

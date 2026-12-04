@@ -1,5 +1,10 @@
 "use strict";
 
+import {
+  otimizarTrabalhosIterativo,
+  reconstruirTrabalhosEscolhidos,
+} from "./optimizer.mjs";
+
 const workForm = document.querySelector("#work-form");
 const workNameInput = document.querySelector("#work-name");
 const workStartInput = document.querySelector("#work-start");
@@ -8,11 +13,15 @@ const workPaymentInput = document.querySelector("#work-payment");
 const formFeedback = document.querySelector("#form-feedback");
 const summaryWorkCount = document.querySelector("#summary-work-count");
 const summaryPaymentTotal = document.querySelector("#summary-payment-total");
+const summaryOptimalPayment = document.querySelector("#summary-optimal-payment");
+const summaryOptimalCaption = document.querySelector("#summary-optimal-caption");
 const workCount = document.querySelector("#work-count");
 const emptyState = document.querySelector(".empty-state");
 const workList = document.querySelector("#work-list");
 const submitLabel = document.querySelector("#submit-label");
 const cancelEditButton = document.querySelector("#cancel-edit");
+const optimizationEmpty = document.querySelector("#optimization-empty");
+const optimizationWorkList = document.querySelector("#optimization-work-list");
 
 const STORAGE_KEY = "freelance-optimizer-trabalhos-v1";
 let storageUnavailable = false;
@@ -252,6 +261,38 @@ function renderWorkList() {
   workList.replaceChildren(...rows);
 }
 
+function renderOptimizationResult() {
+  const resultado = otimizarTrabalhosIterativo(trabalhos);
+  const trabalhosEscolhidos = reconstruirTrabalhosEscolhidos(resultado);
+
+  summaryOptimalPayment.textContent = currencyFormatter.format(
+    resultado.pagamentoMaximo,
+  );
+  summaryOptimalCaption.textContent =
+    trabalhos.length === 0
+      ? "Cadastre trabalhos para encontrar a melhor combinação."
+      : "Pagamento máximo dos trabalhos compatíveis.";
+
+  const items = trabalhosEscolhidos.map((trabalho) => {
+    const item = document.createElement("li");
+    const interval =
+      `${String(trabalho.inicio).padStart(2, "0")}:00–` +
+      `${String(trabalho.fim).padStart(2, "0")}:00`;
+    item.textContent =
+      `${trabalho.nome} · ${interval} · ` +
+      currencyFormatter.format(trabalho.pagamento);
+    return item;
+  });
+
+  optimizationWorkList.replaceChildren(...items);
+  optimizationWorkList.hidden = items.length === 0;
+  optimizationEmpty.hidden = items.length > 0;
+  optimizationEmpty.textContent =
+    trabalhos.length === 0
+      ? "Cadastre propostas para calcular sua agenda ideal."
+      : "Nenhum trabalho selecionado.";
+}
+
 function updateDashboard() {
   const count = trabalhos.length;
   const totalPayment = trabalhos.reduce(
@@ -265,6 +306,7 @@ function updateDashboard() {
   emptyState.hidden = count > 0;
   workList.hidden = count === 0;
   renderWorkList();
+  renderOptimizationResult();
 }
 
 workNameInput.addEventListener("input", validateWorkName);
