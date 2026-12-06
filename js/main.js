@@ -264,6 +264,9 @@ function renderWorkList() {
 function renderOptimizationResult() {
   const resultado = otimizarTrabalhosIterativo(trabalhos);
   const trabalhosEscolhidos = reconstruirTrabalhosEscolhidos(resultado);
+  const idsEscolhidos = new Set(
+    trabalhosEscolhidos.map((trabalho) => trabalho.id),
+  );
 
   summaryOptimalPayment.textContent = currencyFormatter.format(
     resultado.pagamentoMaximo,
@@ -273,24 +276,28 @@ function renderOptimizationResult() {
       ? "Cadastre trabalhos para encontrar a melhor combinação."
       : "Pagamento máximo dos trabalhos compatíveis.";
 
-  const items = trabalhosEscolhidos.map((trabalho) => {
+  const items = resultado.trabalhosOrdenados.map((trabalho) => {
     const item = document.createElement("li");
+    const escolhido = idsEscolhidos.has(trabalho.id);
     const interval =
       `${String(trabalho.inicio).padStart(2, "0")}:00–` +
       `${String(trabalho.fim).padStart(2, "0")}:00`;
     item.textContent =
-      `${trabalho.nome} · ${interval} · ` +
-      currencyFormatter.format(trabalho.pagamento);
+      `${escolhido ? "Aceito" : "Rejeitado"}: ${trabalho.nome} · ` +
+      `${interval} · ${currencyFormatter.format(trabalho.pagamento)}`;
+    item.className = escolhido
+      ? "optimization-accepted"
+      : "optimization-rejected";
     return item;
   });
 
   optimizationWorkList.replaceChildren(...items);
   optimizationWorkList.hidden = items.length === 0;
-  optimizationEmpty.hidden = items.length > 0;
+  optimizationEmpty.hidden = trabalhos.length > 0;
   optimizationEmpty.textContent =
     trabalhos.length === 0
       ? "Cadastre propostas para calcular sua agenda ideal."
-      : "Nenhum trabalho selecionado.";
+      : "";
 }
 
 function updateDashboard() {

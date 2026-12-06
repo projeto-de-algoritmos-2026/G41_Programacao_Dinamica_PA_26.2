@@ -556,6 +556,16 @@ a {
   overflow-wrap: anywhere;
 }
 
+.optimization-result .optimization-accepted {
+  border-color: #9dc9a8;
+  background: #ffffff14;
+}
+
+.optimization-result .optimization-rejected {
+  border-color: #ffffff1f;
+  color: #b7cfc0;
+}
+
 .optimization-result ul[hidden],
 .optimization-result p[hidden] {
   display: none;
