@@ -59,4 +59,11 @@ Depois, abra [http://localhost:8000](http://localhost:8000) no navegador. No Win
 
 ## Testes
 
-Os testes ainda não foram implementados. O diretório `tests/` está reservado para eles.
+Execute os testes automatizados com:
+
+```bash
+node --test
+```
+
+Eles comparam as versões iterativa e recursiva, validam a reconstrução da
+solução ótima e cobrem listas vazias e entradas inválidas.
