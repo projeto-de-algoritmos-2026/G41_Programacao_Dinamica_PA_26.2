@@ -14,7 +14,8 @@ Os trabalhos são salvos no armazenamento local do navegador utilizado. Limpar o
 
 ## Screenshot
 
-![Print do site](assets/print.png)
+<img width="1180" height="947" alt="image" src="https://github.com/user-attachments/assets/1200fafa-533e-4775-b3d4-906fa552fd9d" />
+
 
 ## Site
 
