@@ -14,7 +14,7 @@ Os trabalhos são salvos no armazenamento local do navegador utilizado. Limpar o
 
 ## Screenshot
 
-<img width="1180" height="947" alt="image" src="https://github.com/user-attachments/assets/1200fafa-533e-4775-b3d4-906fa552fd9d" />
+![Print do site](assets/print.png)
 
 
 ## Site
@@ -23,7 +23,7 @@ Acesse [aqui](https://projeto-de-algoritmos-2026.github.io/G41_Programacao_Dinam
 
 ## Vídeo
 
-Assita o vídeo [aqui](https://youtube.com).
+Assita o vídeo [aqui](https://youtu.be/v6iIBpLrNoo).
 
 ## O algoritmo
 
